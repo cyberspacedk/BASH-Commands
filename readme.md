@@ -449,3 +449,253 @@ else
   echo "false"
 fi
 ```
+
+## Работа с процессами
+
+```bash
+ps aux                    # показать все запущенные процессы
+ps aux | grep nginx       # найти процесс по имени
+top                       # мониторинг процессов в реальном времени
+htop                      # улучшенный мониторинг (нужна установка)
+kill PID                  # завершить процесс по ID
+kill -9 PID               # принудительно завершить процесс
+killall nginx             # завершить все процессы с именем nginx
+pkill -f "node server"    # завершить процессы по паттерну
+jobs                      # показать фоновые задачи
+bg                        # перевести задачу в фон
+fg                        # вернуть задачу на передний план
+nohup command &           # запустить команду, которая продолжит работу после закрытия терминала
+```
+
+## Работа с сетью
+
+```bash
+curl -I https://example.com         # получить только заголовки ответа
+curl -o file.zip URL                # скачать файл
+curl -X POST -d "data" URL          # POST запрос
+curl -s URL | jq '.'                # получить JSON и отформатировать
+wget URL                            # скачать файл
+wget -r -np URL                     # рекурсивное скачивание
+
+ping google.com                     # проверка доступности хоста
+ping -c 5 google.com                # отправить 5 пакетов
+traceroute google.com               # трассировка маршрута
+nslookup domain.com                 # DNS lookup
+dig domain.com                      # подробный DNS lookup
+host domain.com                     # простой DNS lookup
+
+netstat -tulpn                      # показать открытые порты
+ss -tulpn                           # современная альтернатива netstat
+lsof -i :8080                       # какой процесс использует порт 8080
+nc -zv host 80                      # проверить доступность порта
+```
+
+## Работа с текстом и потоками
+
+```bash
+cat file.txt                        # вывести содержимое файла
+head -n 20 file.txt                 # первые 20 строк
+tail -n 20 file.txt                 # последние 20 строк
+tail -f /var/log/syslog             # следить за файлом в реальном времени
+less file.txt                       # постраничный просмотр
+
+wc -l file.txt                      # количество строк в файле
+wc -w file.txt                      # количество слов
+sort file.txt                       # сортировка строк
+sort -u file.txt                    # сортировка с удалением дубликатов
+uniq file.txt                       # удалить последовательные дубликаты
+cut -d',' -f1,3 file.csv            # вырезать 1 и 3 колонки (разделитель - запятая)
+
+sed 's/old/new/g' file.txt          # заменить old на new во всем файле
+sed -i 's/old/new/g' file.txt       # заменить с сохранением в файл
+awk '{print $1, $3}' file.txt       # вывести 1 и 3 колонки
+awk -F',' '{print $1}' file.csv     # с указанием разделителя
+
+diff file1.txt file2.txt            # сравнение файлов
+diff -y file1.txt file2.txt         # сравнение в две колонки
+```
+
+## Архивация и сжатие
+
+```bash
+tar -cvf archive.tar folder/        # создать tar архив
+tar -xvf archive.tar                # распаковать tar архив
+tar -czvf archive.tar.gz folder/    # создать gzip архив
+tar -xzvf archive.tar.gz            # распаковать gzip архив
+tar -cjvf archive.tar.bz2 folder/   # создать bzip2 архив
+tar -xjvf archive.tar.bz2           # распаковать bzip2 архив
+tar -tf archive.tar                 # просмотреть содержимое архива
+
+zip -r archive.zip folder/          # создать zip архив
+unzip archive.zip                   # распаковать zip
+unzip -l archive.zip                # просмотреть содержимое zip
+
+gzip file.txt                       # сжать файл (удалит оригинал)
+gunzip file.txt.gz                  # распаковать gzip
+```
+
+## Права доступа и владение
+
+```bash
+chmod 755 script.sh                 # rwxr-xr-x
+chmod 644 file.txt                  # rw-r--r--
+chmod u+x script.sh                 # добавить право на выполнение владельцу
+chmod -R 755 folder/                # рекурсивно изменить права
+
+chown user:group file.txt           # изменить владельца и группу
+chown -R user:group folder/         # рекурсивно изменить владельца
+
+# Числовые значения прав:
+# 4 = read (r)
+# 2 = write (w)
+# 1 = execute (x)
+# Пример: 755 = rwx(4+2+1) r-x(4+1) r-x(4+1)
+```
+
+## Поиск файлов и содержимого
+
+```bash
+find . -name "*.js"                 # найти файлы по имени
+find . -type f -name "*.log"        # найти только файлы
+find . -type d -name "node_*"       # найти только директории
+find . -mtime -7                    # файлы измененные за последние 7 дней
+find . -size +100M                  # файлы больше 100MB
+find . -name "*.tmp" -delete        # найти и удалить
+find . -name "*.js" -exec wc -l {} \;  # выполнить команду для каждого файла
+
+grep -r "pattern" .                 # рекурсивный поиск в файлах
+grep -rn "pattern" .                # с номерами строк
+grep -ri "pattern" .                # без учета регистра
+grep -rl "pattern" .                # только имена файлов
+grep -v "pattern" file.txt          # строки НЕ содержащие паттерн
+grep -E "regex" file.txt            # использовать расширенные regex
+grep -A 3 -B 2 "pattern" file.txt   # 3 строки после и 2 до совпадения
+```
+
+## Информация о системе
+
+```bash
+uname -a                            # информация о системе
+hostname                            # имя хоста
+uptime                              # время работы системы
+free -h                             # использование памяти
+df -h                               # использование дисков
+du -sh folder/                      # размер директории
+du -sh * | sort -h                  # размеры всех элементов с сортировкой
+
+lscpu                               # информация о CPU
+lsblk                               # информация о блочных устройствах
+lsusb                               # список USB устройств
+env                                 # переменные окружения
+printenv PATH                       # вывести конкретную переменную
+```
+
+## Работа с датой и временем
+
+```bash
+date                                # текущая дата и время
+date +%Y-%m-%d                      # формат: 2024-01-15
+date +%H:%M:%S                      # формат: 14:30:45
+date +%Y%m%d_%H%M%S                 # для имен файлов: 20240115_143045
+date -d "yesterday"                 # вчерашняя дата
+date -d "+7 days"                   # дата через 7 дней
+
+# Использование в скриптах
+backup_name="backup_$(date +%Y%m%d).tar.gz"
+```
+
+## Полезные однострочники
+
+```bash
+# Найти 10 самых больших файлов
+find . -type f -exec du -h {} + | sort -rh | head -10
+
+# Подсчитать строки кода в проекте (исключая node_modules)
+find . -name "*.js" -not -path "*/node_modules/*" | xargs wc -l
+
+# Заменить текст во всех файлах рекурсивно
+find . -type f -name "*.txt" -exec sed -i 's/old/new/g' {} +
+
+# Следить за изменениями файлов
+watch -n 1 'ls -la'
+
+# Выполнить команду при изменении файла (нужен inotify-tools)
+inotifywait -m -e modify file.txt | while read; do echo "File changed"; done
+
+# Быстрый HTTP сервер (Python 3)
+python3 -m http.server 8000
+
+# Получить внешний IP
+curl -s ifconfig.me
+
+# Сгенерировать случайный пароль
+openssl rand -base64 32
+
+# Посчитать MD5/SHA256 хеш файла
+md5sum file.txt
+sha256sum file.txt
+
+# Очистить файл без удаления
+> file.txt
+# или
+truncate -s 0 file.txt
+
+# История команд с поиском
+history | grep "git"
+# или интерактивный поиск: Ctrl+R
+```
+
+## SSH и удаленная работа
+
+```bash
+ssh user@host                       # подключиться к серверу
+ssh -p 2222 user@host               # подключиться на нестандартный порт
+ssh -i ~/.ssh/key.pem user@host     # подключиться с указанием ключа
+
+scp file.txt user@host:/path/       # скопировать файл на сервер
+scp user@host:/path/file.txt .      # скопировать файл с сервера
+scp -r folder/ user@host:/path/     # скопировать директорию
+
+rsync -avz folder/ user@host:/path/ # синхронизация с сжатием
+rsync -avz --delete src/ dest/      # синхронизация с удалением лишних файлов
+
+ssh-keygen -t ed25519               # сгенерировать SSH ключ
+ssh-copy-id user@host               # скопировать публичный ключ на сервер
+```
+
+## Фоновое выполнение и перенаправление
+
+```bash
+command > output.txt                # перенаправить stdout в файл
+command >> output.txt               # добавить stdout в файл
+command 2> error.txt                # перенаправить stderr в файл
+command > out.txt 2>&1              # перенаправить stdout и stderr в файл
+command &> all.txt                  # то же самое (bash 4+)
+command 2>/dev/null                 # скрыть ошибки
+command < input.txt                 # использовать файл как stdin
+
+command &                           # запуск в фоне
+command1 | tee output.txt | command2  # записать в файл И передать дальше
+
+# Heredoc - многострочный ввод
+cat << EOF > file.txt
+Строка 1
+Строка 2
+EOF
+```
+
+## Xargs - построение команд из stdin
+
+```bash
+# Удалить все .log файлы
+find . -name "*.log" | xargs rm
+
+# Найти строку во всех JS файлах
+find . -name "*.js" | xargs grep "console.log"
+
+# Параллельное выполнение (4 процесса)
+find . -name "*.png" | xargs -P 4 -I {} convert {} -resize 50% {}
+
+# Безопасная работа с пробелами в именах
+find . -name "*.txt" -print0 | xargs -0 wc -l
+```
